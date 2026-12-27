@@ -17,6 +17,7 @@ def test_create_ticket():
 	assert data.items() >= ticket.items()
 	assert response.status_code == 201
 
+#test function for retrieving ticket
 def test_get_ticket():
 	ticket = {
 			"title": 'malicious login',
@@ -31,6 +32,7 @@ def test_get_ticket():
 	assert fetched_ticket.status_code == 200
 	assert fetched_ticket.json() == data
 
+#test function for updating a ticket
 def test_update_ticket():
 	ticket = {
 				"title": 'malicious login',
@@ -47,6 +49,7 @@ def test_update_ticket():
 	fetched_ticket = client.get(f"/tickets/{ticket_id}")
 	assert fetched_ticket.json()['description'] == 'day2'
 
+#test function to verify allowed data values
 def test_status_severity_ticket():
 	ticket = {
 					"title": 'malicious login',
@@ -66,6 +69,7 @@ def test_status_severity_ticket():
 	fetched_ticket_stat = client.get(f"/tickets/{ticket_id}")
 	assert fetched_ticket_stat.json()['status'] == 'open'
 
+#test function for removing ticket
 def test_delete_ticket():
 	ticket = {
 						"title": 'suspicious sign-in',
