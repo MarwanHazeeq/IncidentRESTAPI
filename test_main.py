@@ -1,5 +1,6 @@
-
-<<<<<<< HEAD
+import main
+import pytest
+from fastapi.testclient import TestClient
 client = TestClient(main.app)
 
 
@@ -79,5 +80,4 @@ def test_delete_ticket():
 	assert delete_ticket.status_code == 200
 	fetched_ticket = client.get(f"/tickets/{ticket_id}")
 	assert fetched_ticket.status_code == 404
-=======
->>>>>>> cd5abe96961e98dfd0ea89740ce2b529c5b45d25
+
